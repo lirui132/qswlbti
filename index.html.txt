@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文物有灵 · 六器识人测试 | 大唐西市博物馆 × 西安文理学院</title>
+    <style>
+        :root {
+            --bg: #f5f0e8;
+            --card-bg: #fffef9;
+            --text: #3e3028;
+            --subtext: #6b5e52;
+            --accent: #b8733b;
+            --accent-light: #d4a574;
+            --gold: #c49a4a;
+            --progress: #c08552;
+            --option-bg: #faf7f1;
+            --option-hover: #f0e8d8;
+            --option-selected: #e8d5b8;
+            --border: #d9ccb8;
+            --shadow: 0 2px 16px rgba(80, 50, 20, 0.07);
+            --btn-text: #fff;
+            --tag-bg: #f0e6d9;
+            --divider: #e5d9c8;
+            --result-accent-a: #5a5a5a;
+            --result-accent-b: #8b7a52;
+            --result-accent-c: #9b8a7a;
+            --result-accent-d: #6b7b8b;
+            --result-accent-e: #a0784a;
+            --result-accent-f: #c4956a;
+            --font-serif: 'STSong', 'Songti SC', 'Noto Serif SC', 'SimSun', 'KaiTi', 'STKaiti', serif;
+            --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 16px;
+            background-image:
+                radial-gradient(ellipse at 20% 10%, rgba(180, 140, 100, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 90%, rgba(160, 120, 80, 0.05) 0%, transparent 60%);
+            line-height: 1.6;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 24px 20px 32px;
+            margin: 8px 0 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        /* 顶部装饰线 */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-light), var(--gold), var(--accent-light), transparent);
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            padding: 20px 0 8px;
+            position: relative;
+        }
+        .header .icon-row {
+            font-size: 36px;
+            letter-spacing: 6px;
+            margin-bottom: 6px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: 1.7em;
+            font-weight: 700;
+            color: #4a3020;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .header .subtitle {
+            font-size: 0.85em;
+            color: var(--subtext);
+            letter-spacing: 1px;
+            font-family: var(--font-serif);
+        }
+        .header .badge-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .header .badge {
+            display: inline-block;
+            background: var(--tag-bg);
+            color: #6b4e30;
+            font-size: 0.7em;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        /* 进度条区域 */
+        .progress-area {
+            margin: 16px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .progress-bar-outer {
+            flex: 1;
+            height: 6px;
+            background: #e8e0d4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-light), var(--progress));
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+        }
+        .progress-text {
+            font-size: 0.78em;
+            color: var(--subtext);
+            white-space: nowrap;
+            font-weight: 500;
+            min-width: 42px;
+            text-align: right;
+            letter-spacing: 0.5px;
+        }
+        .section-label {
+            text-align: center;
+            font-size: 0.75em;
+            color: var(--accent);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* 题目卡片 */
+        .question-card {
+            background: #fffdf8;
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin: 10px 0 16px;
+            border: 1px solid var(--border);
+            transition: all 0.35s ease;
+            min-height: 100px;
+        }
+        .question-number {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.7em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .question-text {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #3a2818;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+        .question-hint {
+            font-size: 0.75em;
+            color: #a09080;
+            font-style: italic;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .question-hint::before {
+            content: '💡';
+            font-style: normal;
+            font-size: 0.9em;
+        }
+
+        /* 选项按钮 */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 6px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
+            padding: 13px 14px;
+            background: var(--option-bg);
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.93em;
+            text-align: left;
+            color: var(--text);
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+            line-height: 1.45;
+            -webkit-user-select: none;
+            user-select: none;
+            position: relative;
+        }
+        .option-btn:hover {
+            background: var(--option-hover);
+            border-color: #d5c4a8;
+            transform: translateX(2px);
+        }
+        .option-btn:active {
+            transform: scale(0.985);
+            background: var(--option-selected);
+        }
+        .option-btn.selected {
+            background: var(--option-selected);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(184, 115, 59, 0.1);
+            font-weight: 500;
+        }
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 50%;
+            background: #e0d5c2;
+            color: #5a4030;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 0;
+            transition: all 0.2s ease;
+        }
+        .option-btn.selected .option-letter {
+            background: var(--accent);
+            color: #fff;
+        }
+        .option-text {
+            flex: 1;
+            padding-top: 2px;
+        }
+
+        /* 导航按钮 */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            justify-content: space-between;
+        }
+        .nav-btn {
+            padding: 11px 22px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s ease;
+            font-family: var(--font-sans);
+            white-space: nowrap;
+        }
+        .btn-prev {
+            background: transparent;
+            color: var(--subtext);
+            border: 1.5px solid #d5c8b8;
+        }
+        .btn-prev:hover {
+            background: #f5efe5;
+            border-color: #b8a590;
+        }
+        .btn-prev:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .btn-next {
+            background: var(--accent);
+            color: #fff;
+            flex: 1;
+            max-width: 200px;
+            margin-left: auto;
+            box-shadow: 0 3px 12px rgba(160, 100, 40, 0.25);
+        }
+        .btn-next:hover {
+            background: #a06030;
+            box-shadow: 0 5px 18px rgba(160, 100, 40, 0.35);
+            transform: translateY(-1px);
+        }
+        .btn-next:active {
+            transform: scale(0.96);
+        }
+        .btn-submit {
+            background: #c49a4a;
+            color: #fff;
+            flex: 1;
+            max-width: 220px;
+            margin-left: auto;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 16px rgba(160, 120, 50, 0.3);
+            animation: pulse-btn 2s infinite;
+        }
+        @keyframes pulse-btn {
+            0%,
+            100% {
+                box-shadow: 0 4px 16px rgba(160, 120, 50, 0.3);
+            }
+            50% {
+                box-shadow: 0 6px 24px rgba(180, 130, 50, 0.5);
+            }
+        }
+        .btn-submit:hover {
+            background: #b0883a;
+            transform: translateY(-2px);
+        }
+
+        /* 结果页面 */
+        .result-container {
+            display: none;
+            animation: fadeSlideIn 0.5s ease;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .result-header {
+            text-align: center;
+            padding: 10px 0 16px;
+        }
+        .result-emoji {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 8px;
+            animation: float 2.5s ease-in-out infinite;
+        }
+        .result-badge {
+            display: inline-block;
+            background: #f0e4d2;
+            color: #6b4a28;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.78em;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .result-title {
+            font-family: var(--font-serif);
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #3a2010;
+            letter-spacing: 2px;
+            margin: 4px 0;
+        }
+        .result-subtitle {
+            font-size: 0.9em;
+            color: var(--subtext);
+            font-style: italic;
+        }
+        .result-card {
+            background: #fffdf7;
+            border-radius: 16px;
+            padding: 20px 18px;
+            margin: 12px 0;
+            border: 1px solid var(--border);
+            line-height: 1.7;
+        }
+        .result-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1em;
+            color: #4a3020;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .result-card .highlight {
+            background: linear-gradient(180deg, transparent 55%, #f0e0c8 55%);
+            padding: 0 4px;
+            font-weight: 600;
+        }
+        .result-card .trait-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .result-card .trait-tag {
+            background: #f5ede0;
+            color: #5a3a20;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.78em;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .result-card .mbti-badge {
+            display: inline-block;
+            background: #e8dcc8;
+            color: #4a3020;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            margin: 6px 0;
+        }
+        .result-card .divider {
+            border: none;
+            border-top: 1px dashed #d9ccb5;
+            margin: 14px 0;
+        }
+        .result-card .subtype {
+            background: #faf6ef;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin: 8px 0;
+            border-left: 3px solid var(--accent-light);
+            font-size: 0.88em;
+            line-height: 1.6;
+        }
+        .result-card .subtype strong {
+            color: #5a3520;
+        }
+        .result-card .insight-block {
+            background: #fefbf5;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            border: 1px solid #ece0cf;
+            font-size: 0.9em;
+            line-height: 1.65;
+        }
+        .result-card .insight-block .label {
+            font-weight: 700;
+            color: #6b4a28;
+            margin-right: 4px;
+        }
+        .mixed-badge {
+            display: inline-block;
+            background: #e8d5b8;
+            color: #5a3520;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 4px;
+            text-align: center;
+        }
+        .score-detail {
+            text-align: center;
+            font-size: 0.8em;
+            color: #8a7a65;
+            margin: 6px 0 12px;
+            letter-spacing: 0.5px;
+        }
+        .share-section {
+            text-align: center;
+            margin: 16px 0 8px;
+            padding: 14px;
+            background: #fefcf8;
+            border-radius: 14px;
+            border: 1px dashed #d9ccb5;
+        }
+        .share-section p {
+            font-size: 0.85em;
+            color: #6b5a40;
+            margin-bottom: 4px;
+        }
+        .btn-restart {
+            display: block;
+            margin: 16px auto 0;
+            padding: 10px 28px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent-light);
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+        .btn-restart:hover {
+            background: #fdf7ef;
+            border-color: var(--accent);
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.7em;
+            color: #b0a090;
+            margin-top: 18px;
+            letter-spacing: 1px;
+            line-height: 1.5;
+        }
+        .footer-note a {
+            color: #8b6b4a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* 响应式 */
+        @media (max-width: 420px) {
+            .container {
+                padding: 16px 12px 24px;
+                border-radius: 14px;
+            }
+            .header h1 {
+                font-size: 1.35em;
+                letter-spacing: 1px;
+            }
+            .header .icon-row {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+            .question-text {
+                font-size: 0.95em;
+            }
+            .option-btn {
+                padding: 11px 10px;
+                font-size: 0.85em;
+                gap: 7px;
+            }
+            .option-letter {
+                width: 24px;
+                height: 24px;
+                min-width: 24px;
+                font-size: 0.75em;
+            }
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.8em;
+            }
+            .result-emoji {
+                font-size: 48px;
+            }
+            .result-title {
+                font-size: 1.25em;
+            }
+            .result-card {
+                padding: 14px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="appContainer">
+        <!-- 头部 -->
+        <div class="header">
+            <div class="icon-row">🏺🪙👘🪞🐫🕊️</div>
+            <h1>文物有灵 · 六器识人测试</h1>
+            <div class="subtitle">大唐西市博物馆 × 西安文理学院 联合呈现</div>
+            <div class="badge-row">
+                <span class="badge">🏛 国家一级博物馆</span>
+                <span class="badge">📿 丝路文化记忆</span>
+                <span class="badge">🎓 馆校合作项目</span>
+            </div>
+        </div>
+
+        <!-- 测试区域 -->
+        <div id="testArea">
+            <div class="section-label" id="sectionLabel">第一单元 · 你的出厂设置</div>
+            <div class="progress-area">
+                <div class="progress-bar-outer">
+                    <div class="progress-bar-inner" id="progressBar"></div>
+                </div>
+                <span class="progress-text" id="progressText">1/20</span>
+            </div>
+            <div class="question-card" id="questionCard">
+                <span class="question-number" id="questionNumber">Q1</span>
+                <div class="question-text" id="questionText"></div>
+                <div class="question-hint" id="questionHint"></div>
+                <div class="options-list" id="optionsList"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn btn-prev" id="btnPrev" disabled>← 上一题</button>
+                <button class="nav-btn btn-next" id="btnNext" style="display:none;">下一题 →</button>
+                <button class="nav-btn btn-submit" id="btnSubmit" style="display:none;">🔮 查看结果</button>
+            </div>
+        </div>
+
+        <!-- 结果区域 -->
+        <div class="result-container" id="resultArea"></div>
+
+        <!-- 底部 -->
+        <div class="footer-note" id="footerNote">
+            大唐西市博物馆 · 西安文理学院 馆校合作文创项目<br>基于荣格认知功能理论 | 文物有灵系列
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ============ 题目数据 ============
+            const questions = [{
+                id: 1,
+                unit: '第一单元 · 你的出厂设置',
+                text: '周末无事，你打开手机首先？',
+                hint: '陶俑塑形如初始模具——你最自然的充电方式？',
+                options: [
+                    { letter: 'A', text: '清空待办：洗衣、记账、整理相册，搞定才舒坦。' },
+                    { letter: 'B', text: '给久未联系的朋友发消息，问烦心事解决没。' },
+                    { letter: 'C', text: '窝在被窝听鸟叫，感受光线移动，就很满足。' },
+                    { letter: 'D', text: '突然好奇"珍珠为何变硬"，刷起科普视频。' },
+                    { letter: 'E', text: '立刻组局！密室、飞盘或蹦床，先动起来。' },
+                    { letter: 'F', text: '刷到搞笑梗图，转发多个群，顺便约饭。' },
+                ]
+            }, {
+                id: 2,
+                unit: '第一单元 · 你的出厂设置',
+                text: '突然通知明天团建，你最关心？',
+                hint: '铜镜合金配比决定质地——你关心什么，暴露了你的"合金成分"。',
+                options: [
+                    { letter: 'A', text: '有详细流程表吗？地点、天气、午餐，最好今天就发。' },
+                    { letter: 'B', text: '主题是什么？纯玩还好，别强行煽情。' },
+                    { letter: 'C', text: '去哪？别太吵，能安静待着就好。' },
+                    { letter: 'D', text: '选址有何讲究？附近有古迹或博物馆吗？' },
+                    { letter: 'E', text: '谁带队？有对抗吗？惩罚呢？已想战术。' },
+                    { letter: 'F', text: '能带家属/宠物吗？车上唱歌接龙？' },
+                ]
+            }, {
+                id: 3,
+                unit: '第二单元 · 你眼里的世界长什么样',
+                text: '古董店橱窗摆着唐三彩骆驼，你第一念头？',
+                hint: '同件三彩，有人看病害，有人看故事——你站在哪边？',
+                options: [
+                    { letter: 'A', text: '釉色剥落，再不修就废了。' },
+                    { letter: 'B', text: '它驮过什么故事？主人是谁，走过哪条路？' },
+                    { letter: 'C', text: '釉色流淌像秋草，挺好看。' },
+                    { letter: 'D', text: '铅釉流动说明窑温不错，可能巩义窑。' },
+                    { letter: 'E', text: '能拿下来掂一下吗？感受重量。' },
+                    { letter: 'F', text: '哇，沙漠之舟！驮的是丝绸还是茶叶？' },
+                ]
+            }, {
+                id: 4,
+                unit: '第二单元 · 你眼里的世界长什么样',
+                text: '朋友租了空房，最需先添置什么？',
+                hint: '西市布局——有人要秩序，有人要人气，有人要留白。',
+                options: [
+                    { letter: 'A', text: '收纳柜、置物架、钥匙挂钩，要井井有条。' },
+                    { letter: 'B', text: '暖光灯、舒服地毯，营造放松氛围。' },
+                    { letter: 'C', text: '窗帘。光线对了就好。' },
+                    { letter: 'D', text: '研究户型图，看承重墙和插座，做完整方案。' },
+                    { letter: 'E', text: '投影仪和舒服沙发，或健身设备。' },
+                    { letter: 'F', text: '超大软木板，挂合照、明信片和纪念小物。' },
+                ]
+            }, {
+                id: 5,
+                unit: '第二单元 · 你眼里的世界长什么样',
+                text: '领导给模糊任务，你倾向于？',
+                hint: '渐修或顿悟，你选哪种？',
+                options: [
+                    { letter: 'A', text: '要明确的截止时间和标准，最好有模板。' },
+                    { letter: 'B', text: '问清最终要解决什么问题，理解价值再动手。' },
+                    { letter: 'C', text: '先不行动，让信息发酵，灵感自来。' },
+                    { letter: 'D', text: '拆解成可验证的小问题，逐一查证。' },
+                    { letter: 'E', text: '先干能做的，遇到问题再说，不卡壳。' },
+                    { letter: 'F', text: '拉群叫同事，边吃饭边聊，碰火花。' },
+                ]
+            }, {
+                id: 6,
+                unit: '第三单元 · 你跟人打交道时的默认模式',
+                text: '聚餐有人对服务员不客气，你？',
+                hint: '唐人包容力——以礼、以恕、以义，你是哪种？',
+                options: [
+                    { letter: 'A', text: '不直接冲突，多对服务员说"谢谢"。' },
+                    { letter: 'B', text: '自然接过话题解围，以后不深交。' },
+                    { letter: 'C', text: '心里不舒服，默默观察，不与其说话。' },
+                    { letter: 'D', text: '思考这人是对所有服务员都这样，还是今天心情不好？' },
+                    { letter: 'E', text: '直接开口："不至于，人家也辛苦。"' },
+                    { letter: 'F', text: '开新玩笑拉回气氛，别毁了饭局。' },
+                ]
+            }, {
+                id: 7,
+                unit: '第三单元 · 你跟人打交道时的默认模式',
+                text: '朋友半夜哭诉失恋，你的第一反应？',
+                hint: '文物修复术：复原、金缮、还是重填？',
+                options: [
+                    { letter: 'A', text: '不行，明天开始监督你早睡健身吃饭。' },
+                    { letter: 'B', text: '他不值得，你难过是因为太善良。' },
+                    { letter: 'C', text: '不多说，递纸巾，陪伴就好。' },
+                    { letter: 'D', text: '你总说"他对我好过"，潜意识还没接受。' },
+                    { letter: 'E', text: '走，穿衣服出门，喝两杯，别闷着。' },
+                    { letter: 'F', text: '允许你骂他，然后点炸鸡，化悲愤为食欲。' },
+                ]
+            }, {
+                id: 8,
+                unit: '第三单元 · 你跟人打交道时的默认模式',
+                text: '有人当面夸你，你通常？',
+                hint: '仕女俑的低调之美——有人不习惯被强光直射。',
+                options: [
+                    { letter: 'A', text: '谢谢，主要是流程/准备做得好。' },
+                    { letter: 'B', text: '其实是大家帮忙。' },
+                    { letter: 'C', text: '笑一下，转话题，不习惯被注视。' },
+                    { letter: 'D', text: '是吗？你觉得哪个部分最好？' },
+                    { letter: 'E', text: '还行，下次更快/更好。' },
+                    { letter: 'F', text: '真的吗！多夸点，请你喝奶茶！' },
+                ]
+            }, {
+                id: 9,
+                unit: '第四单元 · 遇到麻烦时你的应激反应',
+                text: '酒店不符"照骗"，你？',
+                hint: '丝路遇风沙，烂牌打花——你的方式？',
+                options: [
+                    { letter: 'A', text: '打客服，截图留证，要求赔偿/换房。' },
+                    { letter: 'B', text: '不想为难前台，凑合一晚算了。' },
+                    { letter: 'C', text: '意外是旅行一部分，默默搜附近民宿。' },
+                    { letter: 'D', text: '查地图，分析为何不符，是不是杀熟？' },
+                    { letter: 'E', text: '退房！速找下家，绝不浪费时间。' },
+                    { letter: 'F', text: '哈哈，就当密室逃脱主题！拍吐槽vlog。' },
+                ]
+            }, {
+                id: 10,
+                unit: '第四单元 · 遇到麻烦时你的应激反应',
+                text: '精心准备的方案被否，你下班后？',
+                hint: '西市车辙：覆盖、冲刷还是绕行？',
+                options: [
+                    { letter: 'A', text: '逐条复盘意见，做修改清单，明天交新版。' },
+                    { letter: 'B', text: '心堵，反复怀疑自己，打给朋友倾诉。' },
+                    { letter: 'C', text: '戴耳机绕远路回家，空白消化情绪。' },
+                    { letter: 'D', text: '怀疑评审标准，查数据验证自己方案。' },
+                    { letter: 'E', text: '不爽，但打游戏/撸铁，出汗翻篇。' },
+                    { letter: 'F', text: '找朋友吐槽，把大家逗笑，觉得小事。' },
+                ]
+            }, {
+                id: 11,
+                unit: '第五单元 · 你在这个世界上的角色',
+                text: '你的生活主题色更接近？',
+                hint: '五行五色，你选的是看世界的底色。',
+                options: [
+                    { letter: 'A', text: '碑石灰，沉稳压场。' },
+                    { letter: 'B', text: '铜绿，时光沉淀，包容温润。' },
+                    { letter: 'C', text: '釉白淡赭，不扎眼，细微变化。' },
+                    { letter: 'D', text: '镜面银，映照万物，无色见真相。' },
+                    { letter: 'E', text: '驼褐，大漠色，别拦我出发。' },
+                    { letter: 'F', text: '三彩黄绿，热情流动，烧不完的火。' },
+                ]
+            }, {
+                id: 12,
+                unit: '第五单元 · 你在这个世界上的角色',
+                text: '你自传的读者评价，最希望是？',
+                hint: '同一件文物，不同的灵魂读出不同注脚。',
+                options: [
+                    { letter: 'A', text: '人生如此条理分明，有安全感。' },
+                    { letter: 'B', text: '被深深共情，原来也有人这样想。' },
+                    { letter: 'C', text: '真美，像未写完的诗。' },
+                    { letter: 'D', text: '信息量好大，每页想划线。' },
+                    { letter: 'E', text: '活得太硬核，电影不敢拍。' },
+                    { letter: 'F', text: '太好笑了，笑着笑着哭了。' },
+                ]
+            }, {
+                id: 13,
+                unit: '第六单元 · 快问快答',
+                text: '对"规矩"的看法？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '效率前提，没规矩就乱。' },
+                    { letter: 'B', text: '底线之上，还有人情慈悲。' },
+                    { letter: 'C', text: '最好的规矩感觉不到存在。' },
+                    { letter: 'D', text: '理解规矩，才知道何时改。' },
+                    { letter: 'E', text: '高手定规则，先赢再定自己的。' },
+                    { letter: 'F', text: '规矩能吃吗？开心最重要。' },
+                ]
+            }, {
+                id: 14,
+                unit: '第六单元 · 快问快答',
+                text: '旧书摊残破古籍的价值在于？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '补全历史空白。' },
+                    { letter: 'B', text: '记录古人悲欢，不留名。' },
+                    { letter: 'C', text: '残页有陌生批注，不知谁写。' },
+                    { letter: 'D', text: '纸、装帧、印刷透信息。' },
+                    { letter: 'E', text: '内容至今是硬通货智慧。' },
+                    { letter: 'F', text: '像漂流瓶，想知道它的经历。' },
+                ]
+            }, {
+                id: 15,
+                unit: '第六单元 · 快问快答',
+                text: '一个人看展，你通常？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '按动线看，每个都读说明。' },
+                    { letter: 'B', text: '找触动自己的，多站一会。' },
+                    { letter: 'C', text: '安静角落，观察展品和人。' },
+                    { letter: 'D', text: '关注工艺、颜料、保护环境。' },
+                    { letter: 'E', text: '快速判断水平，好则看，一般就走。' },
+                    { letter: 'F', text: '跟讲解员聊，群直播发现。' },
+                ]
+            }, {
+                id: 16,
+                unit: '第六单元 · 快问快答',
+                text: '"成功"的定义更接近？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '做成事，并可复制方法论。' },
+                    { letter: 'B', text: '活成自己，且帮了人。' },
+                    { letter: 'C', text: '不解释，内心平静即成功。' },
+                    { letter: 'D', text: '解决困扰很多人的老问题。' },
+                    { letter: 'E', text: '任何环境都能生存，护住想护的人。' },
+                    { letter: 'F', text: '让身边人笑得更多。' },
+                ]
+            }, {
+                id: 17,
+                unit: '第六单元 · 快问快答',
+                text: '想继承的"传家宝"？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '刻家训的碑刻拓片。' },
+                    { letter: 'B', text: '祖先的亲笔信。' },
+                    { letter: 'C', text: '传世玉镯。' },
+                    { letter: 'D', text: '满批注的老医书/账簿。' },
+                    { letter: 'E', text: '祖上丝路带来的西域短刀。' },
+                    { letter: 'F', text: '厚厚家族相册。' },
+                ]
+            }, {
+                id: 18,
+                unit: '第六单元 · 快问快答',
+                text: '对神秘现象（占卜、星座）的态度？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '不信，除非有统计数据。' },
+                    { letter: 'B', text: '不全信，能安慰人也好。' },
+                    { letter: 'C', text: '信，万物有灵，科学难解。' },
+                    { letter: 'D', text: '感兴趣，想找背后规律。' },
+                    { letter: 'E', text: '能用就行，抓鼠是好猫。' },
+                    { letter: 'F', text: '好玩工具，社交神器。' },
+                ]
+            }, {
+                id: 19,
+                unit: '第六单元 · 快问快答',
+                text: '醒来发现自己成仙，第一件事？',
+                hint: '直觉题，不要多想。',
+                options: [
+                    { letter: 'A', text: '先搞清世界规则。' },
+                    { letter: 'B', text: '安抚受苦的人，托梦也好。' },
+                    { letter: 'C', text: '云上看日出，安静不被打扰。' },
+                    { letter: 'D', text: '验证相对论，光速能否超越。' },
+                    { letter: 'E', text: '隐藏身份，混进最刺激竞技场。' },
+                    { letter: 'F', text: '找仙人朋友，组天宫男团/女团。' },
+                ]
+            }, {
+                id: 20,
+                unit: '第六单元 · 快问快答',
+                text: '你和文物的关系？',
+                hint: '最后一题——直觉作答。',
+                options: [
+                    { letter: 'A', text: '文明档案，我是管理员。' },
+                    { letter: 'B', text: '祖先叮咛，我是聆听者。' },
+                    { letter: 'C', text: '时间容器，我是时间尘粒。' },
+                    { letter: 'D', text: '前人谜题，我是解题人。' },
+                    { letter: 'E', text: '智慧结晶，我是继承者。' },
+                    { letter: 'F', text: '故事，我是讲故事的人。' },
+                ]
+            }];
+
+            // ============ 文物人格数据 ============
+            const relicProfiles = {
+                'A': {
+                    letter: 'A',
+                    emoji: '🪦',
+                    relicName: '西市墓志碑石',
+                    personaName: '铸世者',
+                    tagline: '以肩承万钧，为世界立法',
+                    badge: '秩序的基石',
+                    mbti: 'XSTJ（内/外倾-感觉-思考-判断）',
+                    traits: ['责任感', '秩序感', '决断力'],
+                    colorVar: '--result-accent-a',
+                    relicImagery: '大唐西市遗址出土的墓志碑石，方正厚重，刻文清晰，一字千钧。它记录的不仅是一个人的生平，更是一段可被后人考证的历史坐标。',
+                    description: '你像西市遗址上的碑石一样活在人间。对你而言，世界需要结构、规则与秩序，就像碑石需要精确的打磨才能铭刻千古。你是那种在混乱中第一个站出来说"我来分工"的人，是别人口中的"靠谱"代名词。你的安全感来自"把事情安排明白"，你的成就感来自"说到做到"——正如墓志上刻下的每一个字，都经得起时间的拷问。',
+                    gift: '将复杂事务系统化、流程化，并坚定不移地执行到底。',
+                    blindSpot: '偶尔会忘记——不是所有的事情都能量化，不是所有的人都渴望被"安排"。',
+                    subtypes: [
+                        { name: '太史·方正型', desc: '恪守传统与经验，行事严谨，像刻碑的工匠——每一刀都有法度。你是制度的捍卫者，相信"没有规矩，不成方圆"。',
+                            mbtiHint: 'Si/Te主导，类ISTJ/ESTJ' },
+                        { name: '节度·决断型', desc: '更侧重战略与目标，杀伐决断，能用宏大叙事统御人心。你是治世能臣，相信"取乎其上，得乎其中"。',
+                            mbtiHint: 'Te/Ni主导，类ENTJ' },
+                    ]
+                },
+                'B': {
+                    letter: 'B',
+                    emoji: '🪙',
+                    relicName: '开元通宝',
+                    personaName: '怀瑾者',
+                    tagline: '流通四海，外圆内方',
+                    badge: '价值的守望者',
+                    mbti: 'XNFX（内/外倾-直觉-情感，偏NFJ）',
+                    traits: ['理想主义', '内省', '价值感召'],
+                    colorVar: '--result-accent-b',
+                    relicImagery: '大唐西市流通的开元通宝，圆形方孔，外圆内方，既是一枚钱币，更是大唐经济的血脉、丝路贸易的见证。它联通世界，公平地衡量每一笔交易的价值。',
+                    description: '你像开元通宝一样活在人间。对你而言，世界需要温度、意义与连接，就像钱币的方孔让绳索穿过，将人心串联。你是那种在团队低谷时站出来说"我们做这件事的意义是……"的人，是朋友深夜来电的第一个号码。你伤心的不是失败，是辜负；你骄傲的不是成就，是温暖了谁。如同开元通宝穿越丝路，在无数双手之间传递信任——你相信的是价值的流动，而非静止的占有。',
+                    gift: '洞察人心深处的渴望，并用价值感召凝聚众人。',
+                    blindSpot: '偶尔会为了成全别人而掏空自己，像钱币的边沿，磨得多了也会变薄。需要学会自我保护。',
+                    subtypes: [
+                        { name: '仁者·润泽型', desc: '侧重滋养他人，维护集体和谐，如春雨润物。你的理想是构建一个互相关怀的桃花源。',
+                            mbtiHint: 'Fe主导，类ESFJ/ISFJ' },
+                        { name: '贤者·指引型', desc: '侧重洞察人性，用深刻的精神感召引领人们追寻更高的价值。你是暗夜中的灯塔本身。',
+                            mbtiHint: 'Ni/Fe主导，类ENFJ/INFJ' },
+                    ]
+                },
+                'C': {
+                    letter: 'C',
+                    emoji: '👘',
+                    relicName: '彩绘仕女俑',
+                    personaName: '观微者',
+                    tagline: '在静谧中感知世间最细微的震颤',
+                    badge: '深海的珍珠',
+                    mbti: 'IXFX（内倾-感觉/直觉，偏IFP）',
+                    traits: ['感受力', '审美力', '安静观察'],
+                    colorVar: '--result-accent-c',
+                    relicImagery: '大唐西市博物馆镇馆之宝——彩绘仕女俑，面庞圆润，嘴角含笑，雍容沉静。有人称她为"雍容的守护者"，有人称她为"灵动的惊鸿"——她承载的，是盛唐气象的一体两面。',
+                    description: '你像彩绘仕女俑一样活在人间。对你而言，世界需要留白、深度与质感。你是那种在喧嚣中独自安静的人，是看到黄昏的光落在墙上会心头一颤的人。你不是没有情绪，而是情绪的深海——表面波澜不惊，内里暗流涌动、色彩万千。正如这尊仕女俑，嘴角那一丝若有若无的笑意，千年之后仍然让观者回味无穷。别人用嘴说话，你用感受说话。',
+                    gift: '捕捉常人忽略的美与情绪纹理，并将其转化为打动人心的创作或洞察。',
+                    blindSpot: '偶尔会沉入自己的世界太久，忘了浮出水面换一口气。',
+                    subtypes: [
+                        { name: '匠人·纯粹型', desc: '忠实于内心的感受和美学标准，通过具体创作（绘画、音乐、手工）表达无法言说的情感。',
+                            mbtiHint: 'Fi主导，类ISFP' },
+                        { name: '雅士·洞见型', desc: '在内心构建宏大理想国，外在波澜引发深刻的价值思辨，擅长用隐喻和文字表达。', mbtiHint: 'Ni/Fi主导，类INFP' },
+                    ]
+                },
+                'D': {
+                    letter: 'D',
+                    emoji: '🪞',
+                    relicName: '符箓纹镜',
+                    personaName: '问道者',
+                    tagline: '鉴照万物，探求天道',
+                    badge: '真理的逐风者',
+                    mbti: 'XNTP（内/外倾-直觉-思考-感知）',
+                    traits: ['好奇心', '探索欲', '逻辑思辨'],
+                    colorVar: '--result-accent-d',
+                    relicImagery: '大唐西市博物馆珍藏的唐代符箓纹镜，镜背饰以道家符箓铭文，既是日常器物，又被唐人视为沟通天地、驱邪避凶的灵物。一面铜镜，鉴容亦鉴心，映照万物而不留痕迹。',
+                    description: '你像符箓纹镜一样活在人间。对你而言，世界需要解释、模型与可能性。你是那种半夜三点突然坐起来查资料的人，是饭桌上被问到"为什么"时眼睛发亮的那个。别人看到现象，你看到背后的机制；别人接受"就是这样"，你追问"为什么不是那样"。你的大脑永不停转，如铜镜一般，冷静地映照万物的真相——既能照见他人，也能反观自己。思想的风景就是你最好的旅行。',
+                    gift: '将混沌的信息拆解重组，构建出精妙的分析框架和逻辑模型。',
+                    blindSpot: '偶尔会因为太沉迷于"分析"而忘了"行动"，像铜镜只映照，不亲自介入。',
+                    subtypes: [
+                        { name: '辩士·解构型', desc: '享受解构万物、建立内心精密逻辑体系的过程。可以孤身一人在思维的宇宙里遨游。',
+                            mbtiHint: 'Ti主导，类INTP' },
+                        { name: '谋士·机变型', desc: '热衷将奇思妙想串联并投入现实"压力测试"。是头脑风暴的中心，创意永不枯竭。',
+                            mbtiHint: 'Ne主导，类ENTP' },
+                    ]
+                },
+                'E': {
+                    letter: 'E',
+                    emoji: '🐫',
+                    relicName: '彩绘胡人骑驼俑',
+                    personaName: '破阵者',
+                    tagline: '踏遍沙海，即刻行动',
+                    badge: '现实的破局者',
+                    mbti: 'XSTP（内/外倾-感觉-思考-感知）',
+                    traits: ['掌控力', '行动力', '务实应变'],
+                    colorVar: '--result-accent-e',
+                    relicImagery: '大唐西市博物馆珍藏的彩绘胡人骑驼俑，深目高鼻的胡商头戴尖顶毡帽，身穿翻领胡服，双手持缰，昂首阔步。骆驼载着丝绸与梦想，穿越丝路万里黄沙而来——他是行动的化身，是"不惧未知"的象征。',
+                    description: '你像彩绘胡人骑驼俑一样活在人间。对你而言，世界需要行动、效率与结果。你是台风眼式的存在——在别人还在讨论"该怎么做"时，你已经把事情办完了。你享受在高压下精准操作的手感，像那位穿越沙漠的胡商，不问前路多远，先迈出第一步。你信奉的不是"最好的方案"，而是"能用的方案"；不是"完美的计划"，而是"即刻的行动"。',
+                    gift: '在危机中保持冷静，迅速评估形势并精准出手。',
+                    blindSpot: '偶尔会因为行动太快而忽略了别人的感受，或者对"慢"的人失去耐心。骆驼可以独自穿越沙漠，但商队需要结伴而行。',
+                    subtypes: [
+                        { name: '游侠·危机型', desc: '对当下环境和商机有极度敏锐的嗅觉，是危机处理专家，信奉"车到山前必有路"。',
+                            mbtiHint: 'Se主导，类ESTP' },
+                        { name: '隐士·匠心型', desc: '冷静的"技术控"，喜欢用双手拆解并解决一切机械或逻辑难题，追求极致的手艺和精准度。',
+                            mbtiHint: 'Ti/Se主导，类ISTP' },
+                    ]
+                },
+                'F': {
+                    letter: 'F',
+                    emoji: '🕊️',
+                    relicName: '三彩调鸟男立俑',
+                    personaName: '燎原者',
+                    tagline: '用闲适与热情点燃每一寸荒原',
+                    badge: '人间的烟火',
+                    mbti: 'EXFP（外倾-感觉/直觉-情感-感知）',
+                    traits: ['热情', '共情', '即兴表达'],
+                    colorVar: '--result-accent-f',
+                    relicImagery: '大唐西市博物馆珍藏的三彩调鸟男立俑，他不是威严的官吏，也不是出征的武士——他只是盛唐一个寻常午后，沉浸在闲暇之乐中的普通人。他调弄的不是笼中之鸟，而是整个盛唐的天空。',
+                    description: '你像三彩调鸟男立俑一样活在人间。对你而言，世界需要笑声、故事与联结。你是聚会的灵魂、群聊的气氛担当、朋友口中的"和你在一起永远不会无聊"。你的情绪写在脸上，笑是大声的，哭是尽兴的。别人储存能量，你释放能量——而且永远在燃烧。正如那尊调鸟俑，别人在丝路上奔波劳顿，在市井中锱铢必较，他却悠然地享受着一个时代最奢侈的产物——闲适的精神。',
+                    gift: '用真诚的热情感染周围，把陌生人变成朋友，把朋友变成家人。',
+                    blindSpot: '偶尔会因为太沉浸于"此刻"而忽略了后果，像三彩的釉色一样绚丽，但需要在入窑时控制好火候。',
+                    subtypes: [
+                        { name: '赤子·热忱型', desc: '活在当下的体验派，用最本真的热情和笑声感染周围，是天生的表演者与快乐放大器。',
+                            mbtiHint: 'Fi主导，类ESFP' },
+                        { name: '墨侠·任情型', desc: '对可能性充满永恒激情，奔赴于一个又一个人生项目，用共情力链接起一支支"梦之队"。',
+                            mbtiHint: 'Ne主导，类ENFP' },
+                    ]
+                },
+            };
+
+            // ============ 状态管理 ============
+            let currentQuestionIndex = 0;
+            const answers = {}; // { questionId: 'A'|'B'|... }
+            const totalQuestions = questions.length;
+
+            // ============ DOM元素 ============
+            const testArea = document.getElementById('testArea');
+            const resultArea = document.getElementById('resultArea');
+            const sectionLabel = document.getElementById('sectionLabel');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const questionNumber = document.getElementById('questionNumber');
+            const questionText = document.getElementById('questionText');
+            const questionHint = document.getElementById('questionHint');
+            const optionsList = document.getElementById('optionsList');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            const btnSubmit = document.getElementById('btnSubmit');
+            const footerNote = document.getElementById('footerNote');
+
+            // ============ 渲染题目 ============
+            function renderQuestion(index) {
+                const q = questions[index];
+                sectionLabel.textContent = q.unit;
+                questionNumber.textContent = 'Q' + q.id;
+                questionText.textContent = q.text;
+                questionHint.textContent = q.hint;
+                progressBar.style.width = ((index + 1) / totalQuestions * 100) + '%';
+                progressText.textContent = (index + 1) + '/' + totalQuestions;
+
+                // 渲染选项
+                optionsList.innerHTML = '';
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerHTML =
+                        '<span class="option-letter">' + opt.letter + '</span><span class="option-text">' + opt
+                        .text + '</span>';
+                    btn.addEventListener('click', () => selectOption(q.id, opt.letter, btn));
+                    // 如果之前选过，恢复选中状态
+                    if (answers[q.id] === opt.letter) {
+                        btn.classList.add('selected');
+                    }
+                    optionsList.appendChild(btn);
+                });
+
+                // 更新导航按钮
+                btnPrev.disabled = (index === 0);
+                if (index === totalQuestions - 1) {
+                    btnNext.style.display = 'none';
+                    btnSubmit.style.display = 'inline-block';
+                } else {
+                    btnNext.style.display = 'inline-block';
+                    btnSubmit.style.display = 'none';
+                }
+
+                // 如果当前题已选，启用下一题/提交按钮
+                updateNavButtonState();
+            }
+
+            function selectOption(questionId, letter, clickedBtn) {
+                answers[questionId] = letter;
+                // 更新所有选项的选中状态
+                const allBtns = optionsList.querySelectorAll('.option-btn');
+                allBtns.forEach(b => b.classList.remove('selected'));
+                clickedBtn.classList.add('selected');
+                updateNavButtonState();
+
+                // 选择后自动前进（0.35秒延迟，让用户看到选中反馈）
+                if (currentQuestionIndex < totalQuestions - 1) {
+                    setTimeout(() => {
+                        if (currentQuestionIndex < totalQuestions - 1 && answers[questions[
+                                currentQuestionIndex].id]) {
+                            goToQuestion(currentQuestionIndex + 1);
+                        }
+                    }, 350);
+                } else if (currentQuestionIndex === totalQuestions - 1) {
+                    // 最后一题选中后，闪烁提交按钮
+                    btnSubmit.style.animation = 'none';
+                    void btnSubmit.offsetWidth;
+                    btnSubmit.style.animation = 'pulse-btn 2s infinite';
+                }
+            }
+
+            function updateNavButtonState() {
+                const currentQId = questions[currentQuestionIndex].id;
+                const hasAnswer = !!answers[currentQId];
+                if (currentQuestionIndex === totalQuestions - 1) {
+                    btnSubmit.style.opacity = hasAnswer ? '1' : '0.5';
+                    btnSubmit.style.pointerEvents = hasAnswer ? 'auto' : 'none';
+                } else {
+                    btnNext.style.opacity = hasAnswer ? '1' : '0.5';
+                    btnNext.style.pointerEvents = hasAnswer ? 'auto' : 'none';
+                }
+            }
+
+            function goToQuestion(index) {
+                if (index < 0 || index >= totalQuestions) return;
+                currentQuestionIndex = index;
+                renderQuestion(index);
+                // 滚动到题目卡片
+                document.getElementById('questionCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // ============ 导航事件 ============
+            btnPrev.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    goToQuestion(currentQuestionIndex - 1);
+                }
+            });
+            btnNext.addEventListener('click', () => {
+                if (currentQuestionIndex < totalQuestions - 1 && answers[questions[currentQuestionIndex].id]) {
+                    goToQuestion(currentQuestionIndex + 1);
+                }
+            });
+            btnSubmit.addEventListener('click', () => {
+                if (answers[questions[totalQuestions - 1].id]) {
+                    // 检查是否所有题目都已作答
+                    const unanswered = questions.filter(q => !answers[q.id]);
+                    if (unanswered.length > 0) {
+                        // 跳转到第一个未回答的题目
+                        const firstUnansweredIndex = questions.findIndex(q => !answers[q.id]);
+                        if (firstUnansweredIndex >= 0) {
+                            goToQuestion(firstUnansweredIndex);
+                            alert('还有 ' + unanswered.length + ' 道题未作答，请完成后再查看结果哦~');
+                        }
+                        return;
+                    }
+                    showResults();
+                }
+            });
+
+            // ============ 计算结果 ============
+            function calculateResults() {
+                const counts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+                Object.values(answers).forEach(letter => {
+                    if (counts[letter] !== undefined) counts[letter]++;
+                });
+                return counts;
+            }
+
+            function determineType(counts) {
+                const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+                const maxScore = Math.max(...letters.map(l => counts[l]));
+                const topLetters = letters.filter(l => counts[l] >= maxScore - 3);
+                const atMax = letters.filter(l => counts[l] === maxScore);
+
+                // 三个及以上字母平均分布（得分接近）
+                if (topLetters.length >= 3 && maxScore <= 8) {
+                    return { type: 'unformed', topLetters: topLetters, counts: counts, maxScore: maxScore };
+                }
+
+                // 两个字母并列最高或差距≤3
+                if (topLetters.length === 2) {
+                    return { type: 'mixed', primary: topLetters[0], secondary: topLetters[1], counts: counts,
+                        maxScore: maxScore };
+                }
+                if (atMax.length === 2) {
+                    return { type: 'mixed', primary: atMax[0], secondary: atMax[1], counts: counts, maxScore: maxScore };
+                }
+
+                // 单一类型
+                const primary = letters.reduce((a, b) => counts[a] >= counts[b] ? a : b);
+                const purity = counts[primary] >= 10 ? 'standard' : (counts[primary] >= 8 ? 'typical' : 'normal');
+                return { type: 'single', primary: primary, purity: purity, counts: counts, maxScore: maxScore };
+            }
+
+            // ============ 显示结果 ============
+            function showResults() {
+                const counts = calculateResults();
+                const result = determineType(counts);
+
+                // 隐藏测试区
+                testArea.style.display = 'none';
+                footerNote.style.display = 'none';
+                resultArea.style.display = 'block';
+                resultArea.innerHTML = '';
+
+                // 滚动到顶部
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                document.getElementById('appContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                if (result.type === 'unformed') {
+                    renderUnformedResult(result);
+                } else if (result.type === 'mixed') {
+                    renderMixedResult(result);
+                } else {
+                    renderSingleResult(result);
+                }
+
+                // 添加重新测试按钮
+                const restartBtn = document.createElement('button');
+                restartBtn.className = 'btn-restart';
+                restartBtn.textContent = '🔄 重新测试';
+                restartBtn.addEventListener('click', restartTest);
+                resultArea.appendChild(restartBtn);
+
+                // 显示底部信息
+                const footerClone = document.createElement('div');
+                footerClone.className = 'footer-note';
+                footerClone.style.marginTop = '16px';
+                footerClone.innerHTML =
+                    '大唐西市博物馆 · 西安文理学院 馆校合作文创项目<br>基于荣格认知功能理论 | 文物有灵系列<br><span style="font-size:0.85em;">💬 分享你的结果，让朋友也来测测吧</span>';
+                resultArea.appendChild(footerClone);
+            }
+
+            function renderSingleResult(result) {
+                const profile = relicProfiles[result.primary];
+                const purityLabel = result.purity === 'standard' ? '标准器' : (result.purity === 'typical' ? '典型器' :
+                    '');
+                const purityDesc = result.purity === 'standard' ?
+                    '像一件有明确出土地层、工艺特征清晰的馆藏文物，人格特征极其鲜明、纯粹。' :
+                    (result.purity === 'typical' ? '特征清晰，大部分情境下反应一致。' : '');
+
+                let html = '<div class="result-header">';
+                html += '<span class="result-emoji">' + profile.emoji + '</span>';
+                if (purityLabel) {
+                    html += '<span class="result-badge">🏺 ' + purityLabel + '</span>';
+                }
+                html += '<h2 class="result-title">' + profile.relicName + ' · ' + profile.personaName + '</h2>';
+                html += '<p class="result-subtitle">' + profile.tagline + '</p>';
+                html += '</div>';
+
+                // 分数详情
+                html += '<div class="score-detail">📊 你的字母分布：';
+                ['A', 'B', 'C', 'D', 'E', 'F'].forEach(l => {
+                    const highlight = l === result.primary ? ' style="font-weight:700;color:#b8733b;"' : '';
+                    html += '<span' + highlight + '>' + l + '=' + result.counts[l] + '</span> ';
+                });
+                html += '</div>';
+                if (purityDesc) {
+                    html += '<p class="score-detail" style="margin-top:2px;">' + purityDesc + '</p>';
+                }
+
+                // 详细卡片
+                html += buildProfileCard(profile);
+
+                resultArea.innerHTML = html;
+            }
+
+            function renderMixedResult(result) {
+                const profile1 = relicProfiles[result.primary];
+                const profile2 = relicProfiles[result.secondary];
+                const mixedName = getMixedName(result.primary, result.secondary);
+
+                let html = '<div class="result-header">';
+                html += '<span class="result-emoji">' + profile1.emoji + ' ' + profile2.emoji + '</span>';
+                html += '<span class="mixed-badge">🔀 混合型文物</span>';
+                html += '<h2 class="result-title">' + mixedName + '</h2>';
+                html += '<p class="result-subtitle">两种器韵熔铸于一身</p>';
+                html += '</div>';
+
+                html += '<div class="score-detail">📊 你的字母分布：';
+                ['A', 'B', 'C', 'D', 'E', 'F'].forEach(l => {
+                    const highlight = (l === result.primary || l === result.secondary) ?
+                        ' style="font-weight:700;color:#b8733b;"' : '';
+                    html += '<span' + highlight + '>' + l + '=' + result.counts[l] + '</span> ';
+                });
+                html += '</div>';
+                html +=
+                    '<p class="score-detail" style="margin-top:2px;">你是一件"混合型"文物——两种器韵熔铸于一身，如同<span class="highlight">' +
+                    mixedName + '</span>。</p>';
+
+                html += buildProfileCard(profile1);
+                html +=
+                    '<div style="text-align:center;margin:12px 0;font-size:1.2em;color:#8a7a65;">··· ⚗️ 亦含 ···</div>';
+                html += buildProfileCard(profile2, true);
+
+                resultArea.innerHTML = html;
+            }
+
+            function renderUnformedResult(result) {
+                let html = '<div class="result-header">';
+                html += '<span class="result-emoji">🏺</span>';
+                html += '<span class="mixed-badge">🌱 未完成的陶坯</span>';
+                html += '<h2 class="result-title">你是一块"未完成的陶坯"</h2>';
+                html += '<p class="result-subtitle">还在塑形中，拥有极强的可塑性</p>';
+                html += '</div>';
+
+                html += '<div class="score-detail">📊 你的字母分布：';
+                ['A', 'B', 'C', 'D', 'E', 'F'].forEach(l => {
+                    html += '<span>' + l + '=' + result.counts[l] + '</span> ';
+                });
+                html += '</div>';
+
+                html += '<div class="result-card">';
+                html +=
+                    '<p style="line-height:1.8;color:#4a3020;">三个及以上的字母得分平均分布，说明你还没有被某一种"器型"完全定义。这是一件好事——你拥有极强的可塑性，像一块正在被抟造的陶坯。</p>';
+                html +=
+                    '<p style="line-height:1.8;color:#6b5a40;margin-top:8px;">或许，你只是学会了在不同场合调用不同的灵魂碎片。你是碑石的沉稳、通宝的温润、仕女的细腻、铜镜的锐利、胡商的果敢、调鸟俑的热情——在不同时刻自由切换。</p>';
+                html += '<p style="line-height:1.8;color:#8a7a65;margin-top:8px;font-style:italic;">继续探索吧。你的"本命文物"，还在窑火中等待成型。</p>';
+                html += '</div>';
+
+                // 也展示得分最高的两个倾向
+                const sorted = ['A', 'B', 'C', 'D', 'E', 'F'].sort((a, b) => result.counts[b] - result.counts[a]);
+                const top2 = sorted.slice(0, 2);
+                if (result.counts[top2[0]] >= 4) {
+                    html +=
+                        '<p style="text-align:center;font-size:0.82em;color:#8a7a65;margin-top:8px;">目前倾向较强：' +
+                        relicProfiles[top2[0]].emoji + ' ' + relicProfiles[top2[0]].relicName + ' + ' + relicProfiles[
+                            top2[1]
+                        ].emoji + ' ' + relicProfiles[top2[1]].relicName + '</p>';
+                }
+
+                resultArea.innerHTML = html;
+            }
+
+            function buildProfileCard(profile, isSecondary = false) {
+                let html = '<div class="result-card" style="' + (isSecondary ? 'opacity:0.9;' : '') + '">';
+                html += '<h3>' + profile.emoji + ' ' + profile.relicName + ' · ' + profile.personaName;
+                if (isSecondary) html += ' <span style="font-size:0.7em;color:#a09080;">（辅助器韵）</span>';
+                html += '</h3>';
+                html += '<span class="mbti-badge">MBTI原型：' + profile.mbti + '</span>';
+                html += '<div class="trait-tags">';
+                profile.traits.forEach(t => { html += '<span class="trait-tag">' + t + '</span>'; });
+                html += '</div>';
+                html += '<p style="font-size:0.85em;color:#6b5a40;margin:8px 0;line-height:1.65;"><strong>文物意象：</strong>' +
+                    profile.relicImagery + '</p>';
+                html += '<p style="line-height:1.7;margin:8px 0;">' + profile.description + '</p>';
+                html += '<div class="insight-block"><span class="label">🌟 天赋：</span>' + profile.gift + '</div>';
+                html += '<div class="insight-block"><span class="label">⚠️ 盲区：</span>' + profile.blindSpot +
+                '</div>';
+                html += '<hr class="divider"><p style="font-weight:700;color:#4a3020;margin-bottom:6px;">🔍 亚型细分：</p>';
+                profile.subtypes.forEach(st => {
+                    html += '<div class="subtype"><strong>' + st.name + '</strong> <span style="font-size:0.75em;color:#a09080;">(' +
+                        st.mbtiHint + ')</span><br>' + st.desc + '</div>';
+                });
+                html += '</div>';
+                return html;
+            }
+
+            function getMixedName(letter1, letter2) {
+                const combos = {
+                    'AE': '石碑上的车辙印——规则制定者 × 行动派',
+                    'EA': '石碑上的车辙印——规则制定者 × 行动派',
+                    'AB': '碑石与通宝——秩序与温情的合金',
+                    'BA': '碑石与通宝——秩序与温情的合金',
+                    'AF': '碑石上的三彩釉——严谨与热忱的交响',
+                    'FA': '碑石上的三彩釉——严谨与热忱的交响',
+                    'BE': '通宝与驼铃——价值感召 × 行动破局',
+                    'EB': '通宝与驼铃——价值感召 × 行动破局',
+                    'CD': '仕女与铜镜——感受力 × 思辨力',
+                    'DC': '仕女与铜镜——感受力 × 思辨力',
+                    'CF': '仕女与调鸟俑——静谧深海 × 人间烟火',
+                    'FC': '仕女与调鸟俑——静谧深海 × 人间烟火',
+                    'DE': '铜镜与驼铃——问道者 × 破阵者',
+                    'ED': '铜镜与驼铃——问道者 × 破阵者',
+                    'EF': '胡商与调鸟俑——行动派 × 气氛担当',
+                    'FE': '胡商与调鸟俑——行动派 × 气氛担当',
+                };
+                const key = letter1 + letter2;
+                if (combos[key]) return combos[key];
+                const p1 = relicProfiles[letter1];
+                const p2 = relicProfiles[letter2];
+                return p1.relicName + '与' + p2.relicName + '——' + p1.personaName + ' × ' + p2.personaName;
+            }
+
+            // ============ 重新测试 ============
+            function restartTest() {
+                // 清空答案
+                Object.keys(answers).forEach(k => delete answers[k]);
+                currentQuestionIndex = 0;
+                resultArea.style.display = 'none';
+                resultArea.innerHTML = '';
+                testArea.style.display = 'block';
+                footerNote.style.display = 'block';
+                renderQuestion(0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                document.getElementById('appContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // ============ 初始化 ============
+            function init() {
+                renderQuestion(0);
+            }
+
+            init();
+
+            console.log('🏺 文物有灵 · 六器识人测试 已就绪');
+            console.log('   大唐西市博物馆 × 西安文理学院 联合呈现');
+            console.log('   共 ' + totalQuestions + ' 道题 | 6种文物人格 | 基于荣格认知功能理论');
+            console.log('   💡 点击选项自动前进，完成全部20题后查看结果');
+        })();
+    </script>
+</body>
+</html>
